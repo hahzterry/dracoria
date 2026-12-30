@@ -92,3 +92,31 @@ Initial native build491c7903-7f25-495e-99d6-ca0b96929afe published version
 2d58a108-a2db-4cea-b61a-d7c79917622a at100%. Worker-host browser renders the
 unavailable notice and original cards; public routes/assets/real404 and exact
 no-store marker are verified before attaching the apex route.
+
+## HealXYZ rebrand and product expansion — 2026-12-30
+Separate new product, not a production migration of Dracoria. Added the public
+game, complete 78-card reference deck, ten Academy lessons with five-question
+quizzes, sequential level unlocks and local persisted progress; added collection,
+journal and client-rendered 1080×1920 achievement-card downloads. Original
+wallet auth source and test suite remain intact; no wallet is exposed or signer
+generated. Hero and collectible visual designs are original CSS and canvas
+artwork. Removed original production routes and enabled a new-project Next
+build config. No production deployment performed. Local progress is not a
+server-authoritative credential. Validation results are recorded separately
+after checks.
+
+### Validation
+- Clean npm ci installed the original lock dependencies (install scripts skipped in
+  this environment). Node v24.24.0 was available for validation; package deployment
+  target remains Node 22.x as originally specified.
+- Next 16.4.3 initially compiled, then its built-in security guard rejected the
+  version. Updated Next and lockfile to 16.5.3; rebuilt successfully with all five
+  public routes statically prerendered. No claim of full dependency security audit.
+- All 15 tests passed (eight preserved signed-auth tests and seven new game tests).
+  Typecheck passed; lint passed with three original unused-handler warnings.
+- Production Chromium browser smoke passed at 390px and 1440px: all five routes,
+  no page overflow or uncaught JS errors, quiz lock/unlock, downloadable PNG exact
+  1080x1920, 78-card collection, daily XP, three-card draw, journal and reload
+  persistence. Final mobile nav and quiz navigation refinements were rebuilt.
+- Cloudflare vinext build and Wrangler dry run passed from a separate clean
+  source copy. No actual deploy or production secrets were used.

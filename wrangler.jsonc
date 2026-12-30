@@ -1,6 +1,6 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "dracoria-thirdweb",
+  "name": "healxyz",
   "compatibility_date": "2026-10-12",
   "compatibility_flags": [
     "nodejs_compat"
@@ -13,9 +13,7 @@
   },
   "workers_dev": true,
   "preview_urls": false,
-  "routes": [
-    { "pattern": "dracoria.org/*", "zone_name": "dracoria.org" }
-  ],
+  "routes": [],
   "observability": {
     "enabled": true,
     "traces": {

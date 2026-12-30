@@ -1,0 +1,12 @@
+import Link from 'next/link';
+import {LESSONS} from '../../lib/tarot';
+export const metadata={title:'How to Play'};
+const steps=[
+ ['01','Draw a card','Go to Play and reveal your Daily Arcana. Read its upright meaning and consider your own open-ended question.'],
+ ['02','Take the daily challenge','Choose the correct meaning from the options. Earn 25 XP for the first correct answer each day.'],
+ ['03','Practice a three-card spread','Shuffle and draw three unique cards. Reveal situation, challenge and next step. Read their meanings in context, including an optional reversal.'],
+ ['04','Go to Tarot Academy','Start with Tarot Foundations. Study each class, then answer its five questions. Pass at 80% or higher to unlock the next class.'],
+ ['05','Level up and collect','Each first class pass awards 100 XP, one Academy level and a unique 9:16 achievement card. Retry quizzes without duplicating rewards.'],
+ ['06','Make it yours','Explore all 78 cards in the collection, record private reflections, and download earned achievement cards at 1080 × 1920.']
+];
+export default function HowToPlay(){return <div className="shell"><section className="page-head"><div><div className="eyebrow">PLAYER GUIDE</div><h1>How to <em>play.</em></h1><p>Build tarot literacy through daily practice and class progression. No wallet or payment required.</p></div><Link className="button primary" href="/play">Start playing →</Link></section><div className="guide-grid">{steps.map(([num,title,body])=><article className="panel guide-step" key={num}><span className="step-num">{num}</span><h2>{title}</h2><p>{body}</p></article>)}</div><section className="panel section"><h2>Your progression</h2><div className="table-scroll"><table><thead><tr><th>Level</th><th>Class passed</th><th>Card earned</th><th>XP reward</th></tr></thead><tbody><tr><td>1</td><td>Starting level</td><td>—</td><td>—</td></tr>{LESSONS.map((lesson,i)=><tr key={lesson.id}><td>{i+2}</td><td>{lesson.title}</td><td>{lesson.symbol} {lesson.award}</td><td>+100</td></tr>)}</tbody></table></div><p className="muted">Academy level depends on classes passed, not daily XP. A completed Academy reaches level 11.</p></section><section className="callout"><div><h2>Ready for your first class?</h2><p>Start free. Your progress and journal are stored in this browser.</p></div><Link className="button primary" href="/academy">Enter the Academy →</Link></section></div>;}
